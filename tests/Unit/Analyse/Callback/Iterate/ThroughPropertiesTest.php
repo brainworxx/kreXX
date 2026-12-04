@@ -676,6 +676,9 @@ class ThroughPropertiesTest extends AbstractHelper
 
     public function testWithPropertyHook(): void
     {
+        if (!method_exists(ReflectionProperty::class, 'getHook')) {
+            $this->markTestSkipped('Property hooks are not available in this PHP version.');
+        }
         $subject = new PropertyHooksFixture();
         $fixture = [
             $this->throughProperties::PARAM_REF => Krexx::$pool->createReflection($subject),
