@@ -41,6 +41,11 @@ class PropertyHooksFixture
 
     protected $anotherClass;
 
+    protected array $container = [
+        'key1' => 'value1',
+        'key2' => 'value2',
+    ];
+
     public string $somethingElse = 'somethingElse';
 
     public string $publicProperty = 'public' {
@@ -51,11 +56,15 @@ class PropertyHooksFixture
     }
 
     public string $publicProperty2 {
-        get => $this->anotherClass->someValue;
+        get => $this->anotherClass->getSomething();
+    }
+
+    public string $publicProperty3 {
+        get => $this->container['key1'];
     }
 
     public function __construct()
     {
-        $this->anotherClass = new PublicFixture();
+        $this->anotherClass = new GetterFixture();
     }
 }
