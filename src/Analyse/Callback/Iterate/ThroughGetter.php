@@ -85,7 +85,7 @@ class ThroughGetter extends AbstractCallback implements
     public const CURRENT_PREFIX = 'currentPrefix';
 
     /**
-     * Here we memorize how deep we are inside the current deep analysis.
+     * Here we memorise how deep we are inside the current deep analysis.
      *
      * @var int
      */
