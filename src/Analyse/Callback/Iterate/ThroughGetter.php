@@ -37,6 +37,7 @@ declare(strict_types=1);
 
 namespace Brainworxx\Krexx\Analyse\Callback\Iterate;
 
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Getter\GetterRouting;
 use Brainworxx\Krexx\Service\Reflection\ReflectionClass;
 use Brainworxx\Krexx\Analyse\Declaration\MethodDeclaration;
@@ -167,7 +168,7 @@ class ThroughGetter extends AbstractCallback implements
             /** @var Model $model */
             $model = $this->pool->createClass(classname: Model::class)
                 ->setName(name: $reflectionMethod->getName())
-                ->setCodeGenType(codeGenType: static::CODEGEN_TYPE_PUBLIC);
+                ->setCodeGenType(codeGenType: CodeGenEnum::public);
             $this->assignMetaDataToJson(model: $model, reflectionMethod: $reflectionMethod);
 
             // We need to decide if we are handling static getters.

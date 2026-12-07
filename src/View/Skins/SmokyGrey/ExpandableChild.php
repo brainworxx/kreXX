@@ -37,6 +37,7 @@ declare(strict_types=1);
 
 namespace Brainworxx\Krexx\View\Skins\SmokyGrey;
 
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Model;
 
 /**
@@ -124,8 +125,8 @@ trait ExpandableChild
     protected function renderSourceButtonSg(string $genCode, Model $model): string
     {
         if (
-            $genCode === static::CODEGEN_STOP_BIT ||
-            ($genCode === '' || $genCode === '0') ||
+            $genCode === CodeGenEnum::stopBit->name ||
+            empty($genCode) ||
             !$this->pool->codegenHandler->isCodegenAllowed()
         ) {
             // Remove the button marker, because here is nothing to add.
