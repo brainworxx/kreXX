@@ -102,7 +102,7 @@ class ThroughGetter extends AbstractCallback implements CallbackConstInterface {
     protected MethodDeclaration $methodDeclaration;
 
     /**
-     * Injects the pool and initializes the comment analysis.
+     * Injects the pool and initialises the comment analysis.
      *
      * @param Pool $pool
      */
