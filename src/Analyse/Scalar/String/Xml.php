@@ -118,7 +118,7 @@ class Xml extends AbstractScalarAnalysis
         $this->DOMDocument->loadXML(source: $string);
         restore_error_handler();
 
-        if ($this->error !== '' && $this->error !== '0') {
+        if ($this->error !== '') {
             $model->addToJson(key: $this->pool->messages->getHelp(key: 'xmlError'), value: $this->error);
             return false;
         }
