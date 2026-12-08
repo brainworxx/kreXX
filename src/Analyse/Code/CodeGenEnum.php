@@ -37,7 +37,7 @@ declare(strict_types=1);
 
 namespace Brainworxx\Krexx\Analyse\Code;
 
-enum CodeGenEnum
+enum CodeGenEnum implements CodeGenEnumInterface
 {
     case metaConstants;
     case public;

@@ -38,6 +38,7 @@ declare(strict_types=1);
 namespace Brainworxx\Krexx\Analyse\Model;
 
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
+use Brainworxx\Krexx\Analyse\Code\CodeGenEnumInterface;
 use Brainworxx\Krexx\Analyse\Model;
 
 /**
@@ -83,7 +84,7 @@ trait CodeGenType
      * @return Model
      *   For chaining.
      */
-    public function setCodeGenType(?CodeGenEnum $codeGenType): Model
+    public function setCodeGenType(?CodeGenEnumInterface $codeGenType): Model
     {
         if ($codeGenType !== null) {
             $this->codeGenType = $codeGenType;
