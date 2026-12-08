@@ -49,17 +49,17 @@ trait CodeGenType
     /**
      * The code generation type.
      *
-     * @var ?CodeGenEnum
+     * @var ?CodeGenEnumInterface
      */
-    protected ?CodeGenEnum $codeGenType = null;
+    protected ?CodeGenEnumInterface $codeGenType = null;
 
     /**
      * Getter for the code generation type.
      *
-     * @return \Brainworxx\Krexx\Analyse\Code\CodeGenEnum
+     * @return \Brainworxx\Krexx\Analyse\Code\CodeGenEnumInterface|null
      *   The string, representing the type.
      */
-    public function getCodeGenType(): ?CodeGenEnum
+    public function getCodeGenType(): ?CodeGenEnumInterface
     {
         if (
             empty($this->codeGenType) &&
