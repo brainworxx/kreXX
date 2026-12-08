@@ -39,7 +39,6 @@ namespace Brainworxx\Krexx\Analyse\Callback\Iterate;
 
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use Brainworxx\Krexx\Analyse\Model;
@@ -63,7 +62,6 @@ use Brainworxx\Krexx\Service\Factory\Pool;
  *   Do we need a multiline code generation?
  */
 class ThroughLargeArray extends AbstractCallback implements
-    CodegenConstInterface,
     CallbackConstInterface,
     ConnectorsConstInterface,
     ProcessConstInterface

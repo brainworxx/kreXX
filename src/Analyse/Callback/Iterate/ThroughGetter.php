@@ -47,7 +47,6 @@ use Brainworxx\Krexx\Analyse\Comment\Methods;
 use Brainworxx\Krexx\Service\Factory\Pool;
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 
 /**
@@ -75,7 +74,6 @@ use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
  */
 class ThroughGetter extends AbstractCallback implements
     CallbackConstInterface,
-    CodegenConstInterface,
     ConnectorsConstInterface
 {
     /**

@@ -38,7 +38,6 @@ declare(strict_types=1);
 namespace Brainworxx\Krexx\Analyse\Callback\Analyse\Objects;
 
 use Brainworxx\Krexx\Analyse\Callback\Analyse\Debug;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use Brainworxx\Krexx\Analyse\Model;
@@ -59,7 +58,6 @@ use Throwable;
  *   A reflection of the class we are currently analysing.
  */
 class DebugMethods extends AbstractObjectAnalysis implements
-    CodegenConstInterface,
     ConnectorsConstInterface,
     ConfigConstInterface
 {

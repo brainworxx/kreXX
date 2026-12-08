@@ -39,7 +39,6 @@ namespace Brainworxx\Krexx\Analyse\Callback\Iterate;
 
 use Brainworxx\Krexx\Analyse\Callback\AbstractCallback;
 use Brainworxx\Krexx\Analyse\Callback\CallbackConstInterface;
-use Brainworxx\Krexx\Analyse\Code\CodegenConstInterface;
 use Brainworxx\Krexx\Analyse\Code\CodeGenEnum;
 use Brainworxx\Krexx\Analyse\Code\ConnectorsConstInterface;
 use Brainworxx\Krexx\Analyse\Comment\Attributes;
@@ -61,7 +60,6 @@ use ReflectionMethod;
  */
 class ThroughMethods extends AbstractCallback implements
     CallbackConstInterface,
-    CodegenConstInterface,
     ConnectorsConstInterface
 {
     /**
