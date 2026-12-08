@@ -217,7 +217,7 @@ class ThroughProperties extends AbstractCallback implements
                 refProperty: $refProperty,
                 ref: $this->parameters[static::PARAM_REF]
             ))->setConnectorType(type: $this->retrieveConnector(refProperty: $refProperty))
-            ->setCodeGenType(codeGenType: $refProperty->isPublic() ? CodeGenEnum::public : null);
+            ->setCodeGenType(codeGenType: $refProperty->isPublic() ? CodeGenEnum::Public : null);
     }
 
     /**

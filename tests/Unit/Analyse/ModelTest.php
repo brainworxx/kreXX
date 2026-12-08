@@ -558,7 +558,7 @@ class ModelTest extends AbstractHelper
      */
     public function testSetCodeGenType(): void
     {
-        $data = CodeGenEnum::metaConstants;
+        $data = CodeGenEnum::MetaConstants;
 
         $this->assertEquals($this->model, $this->model->setCodeGenType($data));
         $this->model->setCodeGenType(null);
@@ -570,10 +570,10 @@ class ModelTest extends AbstractHelper
      */
     public function testGetCodeGenType(): void
     {
-        $data = CodeGenEnum::jsonDecode;
+        $data = CodeGenEnum::JsonDecode;
 
         $this->assertEquals(
-            CodeGenEnum::empty,
+            CodeGenEnum::Empty,
             $this->model->getCodeGenType(),
             'Nothing was set so far. Fallback to empty.'
         );
@@ -586,7 +586,7 @@ class ModelTest extends AbstractHelper
         );
 
         $this->model->setCodeGenType($data);
-        $this->assertEquals(CodeGenEnum::jsonDecode, $this->model->getCodeGenType(), 'Standard handling.');
+        $this->assertEquals(CodeGenEnum::JsonDecode, $this->model->getCodeGenType(), 'Standard handling.');
     }
 
     /**

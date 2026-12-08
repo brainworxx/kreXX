@@ -98,8 +98,8 @@ class ThroughArrayTest extends AbstractHelper
         $this->assertCount(2, $models);
 
         // Test for multiline
-        $this->assertEquals(CodeGenEnum::iteratorToArray, $models[0]->getCodeGenType());
-        $this->assertEquals(CodeGenEnum::iteratorToArray, $models[1]->getCodeGenType());
+        $this->assertEquals(CodeGenEnum::IteratorToArray, $models[0]->getCodeGenType());
+        $this->assertEquals(CodeGenEnum::IteratorToArray, $models[1]->getCodeGenType());
         // Test the names
         $this->assertEmpty($models[0]->getName());
         $this->assertEquals('one', $models[1]->getName());
@@ -139,9 +139,9 @@ class ThroughArrayTest extends AbstractHelper
         // This bug may or may not be fixed on the used PHP version.
         // Hence, we need to test it
         if (array_key_exists(5, $fixture['data'])) {
-            $this->assertEquals(CodeGenEnum::public, $models[0]->getCodeGenType());
+            $this->assertEquals(CodeGenEnum::Public, $models[0]->getCodeGenType());
         } else {
-            $this->assertEquals(CodeGenEnum::arrayValuesAccess, $models[0]->getCodeGenType());
+            $this->assertEquals(CodeGenEnum::ArrayValuesAccess, $models[0]->getCodeGenType());
         }
         $this->assertEquals(5, $models[0]->getName());
     }

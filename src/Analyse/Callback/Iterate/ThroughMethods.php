@@ -144,7 +144,7 @@ class ThroughMethods extends AbstractCallback implements
                     ) . $messages->getHelp('methodType'))
                     ->setConnectorType(type: $this->retrieveConnectorType(reflectionMethod: $refMethod))
                     ->addParameter(name: static::PARAM_DATA, value: $methodData)
-                    ->setCodeGenType(codeGenType: $refMethod->isPublic() ? CodeGenEnum::public : null)
+                    ->setCodeGenType(codeGenType: $refMethod->isPublic() ? CodeGenEnum::Public : null)
                     ->setReturnType(returnType: $methodData[$this->pool->messages->getHelp(key: 'metaReturnType')])
                     ->injectCallback(object: $this->pool->createClass(classname: ThroughMeta::class))
             ));

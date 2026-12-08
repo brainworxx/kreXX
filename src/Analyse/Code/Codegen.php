@@ -117,9 +117,9 @@ class Codegen implements CallbackConstInterface, CodegenConstInterface, ProcessC
     public function __construct(protected Pool $pool)
     {
         $this->codegenLookup = $pool->createClass(classname: WeakMap::class);
-        $this->codegenLookup[CodeGenEnum::metaConstants] = Codegen::CODEGEN_STOP_BIT;
-        $this->codegenLookup[CodeGenEnum::jsonDecode] = 'json_decode(;firstMarker;)';
-        $this->codegenLookup[CodeGenEnum::base64Decode] = 'base64_decode(;firstMarker;)';
+        $this->codegenLookup[CodeGenEnum::MetaConstants] = Codegen::CODEGEN_STOP_BIT;
+        $this->codegenLookup[CodeGenEnum::JsonDecode] = 'json_decode(;firstMarker;)';
+        $this->codegenLookup[CodeGenEnum::Base64Decode] = 'base64_decode(;firstMarker;)';
 
         $pool->codegenHandler = $this;
         $this->methodDeclaration = $pool->createClass(classname: MethodDeclaration::class);
@@ -159,10 +159,10 @@ class Codegen implements CallbackConstInterface, CodegenConstInterface, ProcessC
 
         $type = $model->getCodeGenType();
         $result = '';
-        if ($type === CodeGenEnum::public) {
+        if ($type === CodeGenEnum::Public) {
             // Public methods, debug methods.
             $result = $this->concatenation(model: $model);
-        } elseif ($type !== CodeGenEnum::empty) {
+        } elseif ($type !== CodeGenEnum::Empty) {
             // We go for the more complicated stuff.
             $result = $this->generateComplicatedStuff(model: $model);
         }
@@ -224,11 +224,11 @@ class Codegen implements CallbackConstInterface, CodegenConstInterface, ProcessC
 
         // And now for the more serious stuff.
         switch ($type) {
-            case CodeGenEnum::iteratorToArray:
+            case CodeGenEnum::IteratorToArray:
                 $result = 'iterator_to_array(;firstMarker;)' . $this->concatenation(model: $model);
                 break;
 
-            case CodeGenEnum::arrayValuesAccess:
+            case CodeGenEnum::ArrayValuesAccess:
                 $result = 'array_values(;firstMarker;)[' . $model->getConnectorParameters() . ']';
                 break;
 

@@ -47,7 +47,7 @@ class Base64 extends AbstractScalarAnalysis implements CodegenConstInterface
      *
      * @var string
      */
-    protected ?CodeGenEnum $codeGenType = CodeGenEnum::base64Decode;
+    protected ?CodeGenEnum $codeGenType = CodeGenEnum::Base64Decode;
 
     /**
      * The decoded string.

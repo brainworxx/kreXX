@@ -242,7 +242,7 @@ class CodegenTest extends AbstractHelper
     public function testGenerateSourceMetaConstants(): void
     {
         $this->expectConnectorCalls(0, 0);
-        $this->fixture->setCodeGenType(CodeGenEnum::metaConstants);
+        $this->fixture->setCodeGenType(CodeGenEnum::MetaConstants);
         $this->assertEquals(
             ';stop;',
             $this->codegenHandler->generateSource($this->fixture)
@@ -275,7 +275,7 @@ class CodegenTest extends AbstractHelper
         $this->expectConnectorCalls(1, 1);
         $this->fixture
             ->setType('Debug method')
-            ->setCodeGenType(CodeGenEnum::public);
+            ->setCodeGenType(CodeGenEnum::Public);
         $this->assertEquals(
             static::CONCATENATED_CONNECTORS,
             $this->codegenHandler->generateSource($this->fixture)
@@ -288,7 +288,7 @@ class CodegenTest extends AbstractHelper
     public function testGenerateSourceIteratorToArray(): void
     {
         $this->expectConnectorCalls(1, 1);
-        $this->fixture->setCodeGenType(CodeGenEnum::iteratorToArray);
+        $this->fixture->setCodeGenType(CodeGenEnum::IteratorToArray);
         $this->assertEquals(
             'iterator_to_array(;firstMarker;)getConnectorLeftnamegetConnectorRight',
             $this->codegenHandler->generateSource($this->fixture)
@@ -301,7 +301,7 @@ class CodegenTest extends AbstractHelper
     #[AllowMockObjectsWithoutExpectations]
     public function testGenerateSourceMetaDecodedJson(): void
     {
-        $this->fixture->setCodeGenType(CodeGenEnum::jsonDecode);
+        $this->fixture->setCodeGenType(CodeGenEnum::JsonDecode);
         $this->assertEquals(
             'json_decode(;firstMarker;)',
             $this->codegenHandler->generateSource($this->fixture),
@@ -315,7 +315,7 @@ class CodegenTest extends AbstractHelper
     #[AllowMockObjectsWithoutExpectations]
     public function testGenerateMetaDecodedBase64(): void
     {
-        $this->fixture->setCodeGenType(CodeGenEnum::base64Decode);
+        $this->fixture->setCodeGenType(CodeGenEnum::Base64Decode);
         $this->assertEquals(
             'base64_decode(;firstMarker;)',
             $this->codegenHandler->generateSource($this->fixture),
@@ -337,7 +337,7 @@ class CodegenTest extends AbstractHelper
             ->willReturn('0');
 
         $this->fixture
-            ->setCodeGenType(CodeGenEnum::arrayValuesAccess)
+            ->setCodeGenType(CodeGenEnum::ArrayValuesAccess)
             ->setConnectorParameters('0');
         $this->assertEquals(
             'array_values(;firstMarker;)[0]',
@@ -351,7 +351,7 @@ class CodegenTest extends AbstractHelper
     public function testGenerateSourceIsPublic(): void
     {
         $this->expectConnectorCalls(1, 1);
-        $this->fixture->setCodeGenType(CodeGenEnum::public);
+        $this->fixture->setCodeGenType(CodeGenEnum::Public);
         $this->assertEquals(
             static::CONCATENATED_CONNECTORS,
             $this->codegenHandler->generateSource($this->fixture)
@@ -408,7 +408,7 @@ class CodegenTest extends AbstractHelper
         $fixture->setName('Greg')
             ->setConnectorParameters("<>''")
             ->setConnectorType(ConnectorsConstInterface::CONNECTOR_METHOD)
-            ->setCodeGenType(CodeGenEnum::public);
+            ->setCodeGenType(CodeGenEnum::Public);
         $this->setValueByReflection('firstRun', false, $this->codegenHandler);
 
 

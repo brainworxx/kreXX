@@ -81,7 +81,7 @@ class ThroughArray extends AbstractCallback implements
 
         // Are we dealing with multiline code generation?
         $multilineCodeGen = $this->parameters[static::PARAM_MULTILINE] ?
-            CodeGenEnum::iteratorToArray : CodeGenEnum::public;
+            CodeGenEnum::IteratorToArray : CodeGenEnum::Public;
 
         $array = $this->parameters[static::PARAM_DATA];
         // Iterate through.

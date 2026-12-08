@@ -168,7 +168,7 @@ class ThroughGetter extends AbstractCallback implements
             /** @var Model $model */
             $model = $this->pool->createClass(classname: Model::class)
                 ->setName(name: $reflectionMethod->getName())
-                ->setCodeGenType(codeGenType: CodeGenEnum::public);
+                ->setCodeGenType(codeGenType: CodeGenEnum::Public);
             $this->assignMetaDataToJson(model: $model, reflectionMethod: $reflectionMethod);
 
             // We need to decide if we are handling static getters.

@@ -103,7 +103,7 @@ class DebugMethods extends AbstractObjectAnalysis implements
                         model: $this->pool->createClass(classname: Model::class)
                             ->setName(name: $funcName)
                             ->setType(type: $this->pool->messages->getHelp(key: 'debugMethod'))
-                            ->setCodeGenType(codeGenType: CodeGenEnum::public)
+                            ->setCodeGenType(codeGenType: CodeGenEnum::Public)
                             ->setNormal(normal: static::UNKNOWN_VALUE)
                             ->setHelpid(helpId: $funcName)
                             ->setConnectorType(type: static::CONNECTOR_METHOD)

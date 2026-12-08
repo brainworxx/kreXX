@@ -69,7 +69,7 @@ trait CodeGenType
             // No connectors, no nothing.
             // Normal meta stuff.
             // We will ignore this one.
-            return CodeGenEnum::empty;
+            return CodeGenEnum::Empty;
         }
 
         return $this->codeGenType;

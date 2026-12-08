@@ -39,12 +39,12 @@ namespace Brainworxx\Krexx\Analyse\Code;
 
 enum CodeGenEnum implements CodeGenEnumInterface
 {
-    case metaConstants;
-    case public;
-    case iteratorToArray;
-    case jsonDecode;
-    case base64Decode;
-    case arrayValuesAccess;
-    case empty;
-    case stopBit;
+    case MetaConstants;
+    case Public;
+    case IteratorToArray;
+    case JsonDecode;
+    case Base64Decode;
+    case ArrayValuesAccess;
+    case Empty;
+    case StopBit;
 }

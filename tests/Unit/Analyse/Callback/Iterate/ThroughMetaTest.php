@@ -151,7 +151,7 @@ class ThroughMetaTest extends AbstractHelper
             $this->throughMeta::PARAM_DATA => [
                 'Decoded json' => json_decode('{"Friday": "the 13\'th"}')
             ],
-            $this->throughMeta::PARAM_CODE_GEN_TYPE => CodeGenEnum::jsonDecode
+            $this->throughMeta::PARAM_CODE_GEN_TYPE => CodeGenEnum::JsonDecode
         ];
 
         $routeNothing = new RoutingNothing(\Krexx::$pool);
@@ -159,7 +159,7 @@ class ThroughMetaTest extends AbstractHelper
         $this->throughMeta->setParameters($fixture)->callMe();
         $model = $routeNothing->model[0];
         $this->assertCount(1, $routeNothing->model);
-        $this->assertEquals(CodeGenEnum::jsonDecode, $model->getCodeGenType());
+        $this->assertEquals(CodeGenEnum::JsonDecode, $model->getCodeGenType());
     }
 
     /**
@@ -172,7 +172,7 @@ class ThroughMetaTest extends AbstractHelper
             $this->throughMeta::PARAM_DATA => [
                 'Decoded base64' => base64_decode('Base64 strings are stupid.')
             ],
-            $this->throughMeta::PARAM_CODE_GEN_TYPE => CodeGenEnum::base64Decode
+            $this->throughMeta::PARAM_CODE_GEN_TYPE => CodeGenEnum::Base64Decode
         ];
 
         $routeNothing = new RoutingNothing(\Krexx::$pool);
@@ -180,7 +180,7 @@ class ThroughMetaTest extends AbstractHelper
         $this->throughMeta->setParameters($fixture)->callMe();
         $model = $routeNothing->model[0];
         $this->assertCount(1, $routeNothing->model);
-        $this->assertEquals(CodeGenEnum::base64Decode, $model->getCodeGenType());
+        $this->assertEquals(CodeGenEnum::Base64Decode, $model->getCodeGenType());
     }
 
     /**

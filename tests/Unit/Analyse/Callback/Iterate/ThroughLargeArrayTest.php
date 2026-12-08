@@ -138,19 +138,19 @@ class ThroughLargeArrayTest extends AbstractHelper
 
         // Test multiline generation
         $this->assertEquals(
-            CodeGenEnum::public,
+            CodeGenEnum::Public,
             $this->routingMock->model[0]->getCodeGenType()
         );
         $this->assertEquals(
-            CodeGenEnum::public,
+            CodeGenEnum::Public,
             $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][0]->getCodeGenType()
         );
         $this->assertEquals(
-            CodeGenEnum::public,
+            CodeGenEnum::Public,
             $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][0]->getCodeGenType()
         );
         $this->assertEquals(
-            CodeGenEnum::public,
+            CodeGenEnum::Public,
             $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][1]->getCodeGenType()
         );
 
@@ -178,15 +178,15 @@ class ThroughLargeArrayTest extends AbstractHelper
 
         // Test multiline generation
         $this->assertEquals(
-            CodeGenEnum::iteratorToArray,
+            CodeGenEnum::IteratorToArray,
             $this->routingMock->model[0]->getCodeGenType()
         );
         $this->assertEquals(
-            CodeGenEnum::iteratorToArray,
+            CodeGenEnum::IteratorToArray,
             $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][0]->getCodeGenType()
         );
         $this->assertEquals(
-            CodeGenEnum::iteratorToArray,
+            CodeGenEnum::IteratorToArray,
             $this->renderMock->model[static::RENDER_EXPANDABLE_CHILD][1]->getCodeGenType()
         );
 

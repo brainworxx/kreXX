@@ -92,7 +92,7 @@ class ThroughLargeArray extends AbstractCallback implements
             /** @var Model $model */
             $model = $this->pool->createClass(classname: Model::class)->setCodeGenType(
                 codeGenType: $this->parameters[static::PARAM_MULTILINE] ?
-                    CodeGenEnum::iteratorToArray : CodeGenEnum::public
+                    CodeGenEnum::IteratorToArray : CodeGenEnum::Public
             );
 
             // Handling string keys of the array.

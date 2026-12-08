@@ -98,7 +98,7 @@ class ThroughConstants extends AbstractCallback implements CallbackConstInterfac
                         ->setData(data: $constantValue)
                         ->setAdditional(additional: $this->retrieveAdditionalData($reflectionConstant))
                         ->setName(name: $constantName)
-                        ->setCodeGenType(codeGenType: CodeGenEnum::public)
+                        ->setCodeGenType(codeGenType: CodeGenEnum::Public)
                         ->setCustomConnectorLeft(customConnectorLeft: $prefix . '::')
                 );
             }

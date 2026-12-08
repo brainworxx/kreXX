@@ -53,7 +53,7 @@ class Json extends AbstractScalarAnalysis implements CodegenConstInterface
      *
      * @var ?CodeGenEnum
      */
-    protected ?CodeGenEnum $codeGenType = CodeGenEnum::jsonDecode;
+    protected ?CodeGenEnum $codeGenType = CodeGenEnum::JsonDecode;
 
     /**
      * What the variable name says.
