@@ -120,9 +120,8 @@ class ValidationTest extends AbstractHelper
      */
     public function testEvaluateSetting(): void
     {
-        $iniGet = $this->getFunctionMock('\\Brainworxx\\Krexx\\Service\\Config\\', 'ini_get');
-        $iniGet->expects($this->any())
-            ->with('max_execution_time')
+        $iniGet = $this->getFunctionStub('\\Brainworxx\\Krexx\\Service\\Config\\', 'ini_get');
+        $iniGet->with('max_execution_time')
             ->willReturn('123');
 
         Registration::addMethodToDebugBlacklist('forbiddenclass', 'forbiddenOne');
