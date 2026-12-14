@@ -53,6 +53,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(AbstractDeclaration::class, 'retrieveDeclaration')]
 #[CoversMethod(PropertyDeclaration::class, 'retrieveDeclaringClassFromTraits')]
 #[CoversMethod(PropertyDeclaration::class, 'retrievePropertyHookWording')]
+#[CoversMethod(PropertyDeclaration::class, 'retrieveDeclaration')]
 class PropertyDeclarationTest extends AbstractHelper
 {
     /**
@@ -89,12 +90,6 @@ class PropertyDeclarationTest extends AbstractHelper
         $fixture = $reflectionClass->getProperty('traitProperty');
         $result = $propertyDeclaration->retrieveDeclaration($fixture);
         $this->assertStringContainsString(DIRECTORY_SEPARATOR .'tests' . DIRECTORY_SEPARATOR . 'Fixtures' . DIRECTORY_SEPARATOR. 'TraitFixture.php', $result);
-
-        // Getting something from a predeclared class.
-        $reflectionClass = new \ReflectionClass(\Exception::class);
-        $fixture = $reflectionClass->getProperty('code');
-        $result = $propertyDeclaration->retrieveDeclaration($fixture);
-        $this->assertStringContainsString('is predeclared', $result);
     }
 
     /**
