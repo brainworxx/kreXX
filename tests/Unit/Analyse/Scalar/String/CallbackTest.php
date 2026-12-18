@@ -55,6 +55,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(Callback::class, 'insertParameters')]
 #[CoversMethod(Callback::class, '__construct')]
 #[CoversMethod(AbstractScalarAnalysis::class, 'dispatchStartEvent')]
+#[CoversMethod(AbstractScalarAnalysis::class, 'dispatchCanHandleEvent')]
 class CallbackTest extends AbstractHelper
 {
     /**

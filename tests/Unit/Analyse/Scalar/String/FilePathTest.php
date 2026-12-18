@@ -53,6 +53,7 @@ use PHPUnit\Framework\Attributes\CoversMethod;
 #[CoversMethod(FilePath::class, 'retrieveFileInfo')]
 #[CoversMethod(AbstractScalarAnalysis::class, 'callMe')]
 #[CoversMethod(AbstractScalarAnalysis::class, 'handle')]
+#[CoversMethod(AbstractScalarAnalysis::class, 'dispatchCanHandleEvent')]
 class FilePathTest extends AbstractHelper
 {
     /**

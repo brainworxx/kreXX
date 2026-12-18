@@ -98,6 +98,7 @@ class Json extends AbstractScalarAnalysis
      */
     public function canHandle(string|int|bool $string, Model $model): bool
     {
+        $this->dispatchCanHandleEvent(string: $string, model: $model);
         // Get a fist impression.
         $first = substr(string: $string, offset: 0, length: 1);
         if (!($first === '{' xor $first === '[')) {
@@ -115,7 +116,6 @@ class Json extends AbstractScalarAnalysis
         if (function_exists(function: 'json_validate') && json_validate(json: $string)) {
             // Doing it the PHP 8.3 way.
             $this->model = $model;
-            $this->handledValue = $string;
             return true;
         }
 
