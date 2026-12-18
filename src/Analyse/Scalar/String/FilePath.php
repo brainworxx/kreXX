@@ -101,6 +101,7 @@ class FilePath extends AbstractScalarAnalysis
      */
     public function canHandle(string|int|bool $string, Model $model): bool
     {
+        $this->handledValue = $string;
         // Some fast static caching.
         static $cache = [];
 
