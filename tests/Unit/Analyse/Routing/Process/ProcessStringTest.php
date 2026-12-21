@@ -289,22 +289,17 @@ class ProcessStringTest extends AbstractHelper
         $model->setData($fixture);
 
         $this->setValueByReflection(static::BUFFER_INFO, $fileinfoMock, $this->processString);
-        $callback = new Callback(Krexx::$pool);
-        $callback->setParameters([CallbackConstInterface::PARAM_DATA => $fixture]);
-        $filePath = new FilePath(Krexx::$pool);
-        $filePath->setParameters([CallbackConstInterface::PARAM_DATA => $fixture]);
-        $json = new Json(Krexx::$pool);
-        $json->setParameters([CallbackConstInterface::PARAM_DATA => $fixture]);
-        $xml = new Xml(Krexx::$pool);
-        $xml->setParameters([CallbackConstInterface::PARAM_DATA => $fixture]);
-        $timeStamp = new TimeStamp(Krexx::$pool);
-        $timeStamp->setParameters([CallbackConstInterface::PARAM_DATA => $fixture]);
-        $serialized = new Serialized(Krexx::$pool);
-        $serialized->setParameters([CallbackConstInterface::PARAM_DATA => $fixture]);
-        $base64 = new Base64(Krexx::$pool);
-        $base64->setParameters([CallbackConstInterface::PARAM_DATA => $fixture]);
-        $className = new ClassName(Krexx::$pool);
-        $className->setParameters([CallbackConstInterface::PARAM_DATA => $fixture]);
+        $scalarString = $this->retrieveValueByReflection('scalarString', $this->processString);
+        $analysers = $this->retrieveValueByReflection('classList', $scalarString);
+
+        $callback = $analysers[Callback::class];
+        $filePath = $analysers[FilePath::class];
+        $json = $analysers[Json::class];
+        $xml = $analysers[Xml::class];
+        $timeStamp = $analysers[TimeStamp::class];
+        $serialized = $analysers[Serialized::class];
+        $base64 = $analysers[Base64::class];
+        $className = $analysers[ClassName::class];
 
         $this->mockEventService(
             [Callback::class . '::canHandle', $callback, $model],
