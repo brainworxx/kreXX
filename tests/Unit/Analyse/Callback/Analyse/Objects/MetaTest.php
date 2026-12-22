@@ -95,18 +95,8 @@ class MetaTest extends AbstractHelper
     public function testCallMeRecursion(): void
     {
         $meta = new Meta(Krexx::$pool);
-
-        if (!method_exists(\ReflectionClass::class, 'getLazyInitializer')) {
-            // Setup a fixture
-            $ref = Krexx::$pool->createReflection(SimpleFixture::class);
-        } else {
-            $reflection = new \ReflectionClass(SimpleFixture::class);
-            $ref = Krexx::$pool->createReflection($reflection->newLazyGhost(
-                initializer: function (object $proxy, string $method, array $parameters, &$initializer) {
-                    $initializer = null;
-                }
-            ));
-        }
+        // Setup a fixture
+        $ref = Krexx::$pool->createReflection(SimpleFixture::class);
 
         $expectedDomId = 'k42_c_' . md5(SimpleFixture::class);
 
@@ -149,6 +139,55 @@ class MetaTest extends AbstractHelper
         $this->assertEquals($metaName, $model->getName());
         $this->assertEquals($metaName, $model->getNormal());
         $this->assertEquals(Krexx::$pool->messages->getHelp('classInternals'), $model->getType());
+    }
+
+    /**
+     * Test the recursion handling with lazy ghost objects.
+     */
+    #[AllowMockObjectsWithoutExpectations]
+    public function testCallMeLazy()
+    {
+        if (!method_exists(\ReflectionClass::class, 'getLazyInitializer')) {
+            $this->markTestSkipped('Lazy ghost not supported in this PHP version.');
+        }
+
+        $meta = new Meta(Krexx::$pool);
+        $reflection = new \ReflectionClass(SimpleFixture::class);
+        $ref = Krexx::$pool->createReflection($reflection->newLazyGhost(
+            initializer: function (object $proxy, string $method, array $parameters, &$initializer) {
+                $initializer = null;
+            }
+        ));
+
+        // We do not set any DOM ID here, because we add the lazy callback to
+        // the output.
+        $expectedDomId = '';
+        // Test for the events
+        $this->mockEventService(
+            [$this->startEvent, $meta],
+            [$this->recursionEvent, $meta]
+        );
+
+        $this->mockEmergencyHandler();
+
+        // Make sure that we are testing a recursion.
+        $recursionMock = $this->createMock(Recursion::class);
+        $recursionMock->expects($this->once())
+            ->method('isInMetaHive')
+            ->with($expectedDomId)
+            ->willReturn(true);
+        Krexx::$pool->recursionHandler = $recursionMock;
+
+        // Short circuit the rendering process.
+        $renderNothing = new RenderNothing(Krexx::$pool);
+        Krexx::$pool->render = $renderNothing;
+
+        $metaName = 'some name';
+        $parameters = [
+            $meta::PARAM_REF => $ref,
+            $meta::PARAM_META_NAME => $metaName
+        ];
+        $meta->setParameters($parameters)->callMe();
     }
 
     /**

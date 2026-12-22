@@ -126,7 +126,7 @@ class ProcessObjectTest extends AbstractHelper
         );
         $processor->canHandle($model);
         $processor->handle();
-        $this->assertEquals('Proxy ' . ProcessConstInterface::TYPE_CLASS, $model->getType());
+        $this->assertEquals('Lazy ' . ProcessConstInterface::TYPE_CLASS, $model->getType());
     }
 
     /**

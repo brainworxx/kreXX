@@ -94,7 +94,7 @@ class ProcessObject extends AbstractProcessNoneScalar implements CallbackConstIn
         $object = $this->model->getData();
         $ref = $this->pool->createReflection(data: $object);
         $type = $ref->getLazyCallback() !== null ?
-            $this->pool->messages->getHelp(key: 'proxy') . ' ' . static::TYPE_CLASS :
+            $this->pool->messages->getHelp(key: 'lazy') . ' ' . static::TYPE_CLASS :
             static::TYPE_CLASS;
         // Output data from the class.
         $result = $this->pool->render->renderExpandableChild(
