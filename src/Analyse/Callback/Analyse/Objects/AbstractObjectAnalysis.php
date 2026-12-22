@@ -89,8 +89,7 @@ abstract class AbstractObjectAnalysis extends AbstractCallback implements Callba
             return $this->pool->render->renderExpandableChild(
                 $this->dispatchEventWithModel(
                     static::EVENT_MARKER_ANALYSES_END,
-                    $model->setName($label)
-                        ->setType($this->pool->messages->getHelp('classInternals'))
+                    $model->setName($label)->setType(static::TYPE_INTERNALS)
                 )
             );
         }

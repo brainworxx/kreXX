@@ -92,7 +92,7 @@ class Meta extends AbstractObjectAnalysis
                             ->setDomid($domId)
                             ->setNormal($name)
                             ->setName($name)
-                            ->setType($this->pool->messages->getHelp('classInternals'))
+                            ->setType(static::TYPE_INTERNALS)
                     )
                 );
         }
@@ -122,7 +122,7 @@ class Meta extends AbstractObjectAnalysis
             $this->pool->createClass(Model::class)
                 ->setName($name)
                 ->setDomid($domId)
-                ->setType($this->pool->messages->getHelp('classInternals'))
+                ->setType(static::TYPE_INTERNALS)
                 ->addParameter(static::PARAM_DATA, $this->generateMetaData($ref))
                 ->injectCallback($this->pool->createClass(ThroughMeta::class))
         ));

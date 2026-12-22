@@ -125,7 +125,7 @@ class ThroughMeta extends AbstractCallback implements CallbackConstInterface
                         $key,
                         $this->pool->createClass(Model::class)
                             ->setName($key)
-                            ->setType($this->pool->messages->getHelp('classInternals'))
+                            ->setType(static::TYPE_INTERNALS)
                             ->addParameter(static::PARAM_DATA, $metaData)
                             ->injectCallback(
                                 $this->pool->createClass(ThroughMetaReflections::class)

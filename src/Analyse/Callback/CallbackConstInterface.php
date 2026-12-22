@@ -208,7 +208,7 @@ interface CallbackConstInterface
      *
      * @var string
      */
-    public const TYPE_INTERNALS = 'class internals';
+    public const TYPE_INTERNALS = 'Class internals';
 
     /**
      * Frontend literal.

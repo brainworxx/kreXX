@@ -122,7 +122,7 @@ class ErrorObject extends AbstractObjectAnalysis implements BacktraceConstInterf
                     static::TRACE_BACKTRACE,
                     $this->pool->createClass(Model::class)
                         ->setName($this->pool->messages->getHelp('backTrace'))
-                        ->setType($this->pool->messages->getHelp('classInternals'))
+                        ->setType(static::TYPE_INTERNALS)
                         ->addParameter(static::PARAM_DATA, $trace)
                         ->injectCallback(
                             $this->pool->createClass(ProcessBacktrace::class)
