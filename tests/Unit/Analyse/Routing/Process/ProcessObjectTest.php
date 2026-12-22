@@ -104,6 +104,9 @@ class ProcessObjectTest extends AbstractHelper
     #[AllowMockObjectsWithoutExpectations]
     public function testProcessWithProxy()
     {
+        if (!method_exists(\ReflectionClass::class, 'newLazyGhost')) {
+            $this->markTestSkipped('Wrtong PHP version. This test requires PHP 8.4 or higher.');
+        }
         Krexx::$pool->render = new RenderNothing(Krexx::$pool);
         $this->mockEmergencyHandler();
         $object = new SimpleFixture();
