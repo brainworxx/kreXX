@@ -50,6 +50,7 @@ use Brainworxx\Krexx\Tests\Fixtures\PublicFixture;
 use Brainworxx\Krexx\Tests\Fixtures\SimpleFixture;
 use Brainworxx\Krexx\Tests\Fixtures\TraitFixture;
 use Brainworxx\Krexx\Tests\Helpers\AbstractHelper;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use ReflectionClass as OriginalReflectionClass;
 use stdClass;
 use PHPUnit\Framework\Attributes\CoversMethod;
@@ -90,6 +91,7 @@ class ReflectionClassTest extends AbstractHelper
         $this->assertSame($fixture, $reflection->getData());
     }
 
+    #[AllowMockObjectsWithoutExpectations]
     public function testEverythingWithErrors()
     {
         // Triggger an error when retrieving the flags of the object.
@@ -101,23 +103,30 @@ class ReflectionClassTest extends AbstractHelper
         $this->assertEmpty($reflection->getObjectVars());
 
         // Trigger an error when resolvong the lazy loading callback.
-        $object = new LazyFixture(123);
-        $reflection = new \ReflectionClass($object);
-        $callback = function () {
-            throw new \RuntimeException();
-        };
-        $fixture = $reflection->newLazyGhost($callback);
-        $krexxReflection = Krexx::$pool->createReflection($fixture);
-        $this->assertSame($callback, $krexxReflection->getLazyCallback(), 'Unable to resolve the lazy loading callback.');
+        if (method_exists(OriginalReflectionClass::class, 'newLazyGhost')) {
+            $object = new LazyFixture(123);
+            $reflection = new \ReflectionClass($object);
+            $callback = function () {
+                throw new \RuntimeException();
+            };
+            $fixture = $reflection->newLazyGhost($callback);
+            $krexxReflection = Krexx::$pool->createReflection($fixture);
+            $this->assertSame($callback, $krexxReflection->getLazyCallback(), 'Unable to resolve the lazy loading callback.');
+
+
+        }
 
         // Triggering errors when retrieving the parent class, interfaces and traits.
         $poolMock = $this->createMock(Pool::class);
         $poolMock->method('createReflection')
             ->willThrowException(new \ReflectionException());
         $configMock = $this->createMock(Config::class);
-        $configMock->expects($this->once())
-            ->method('getSetting')
-            ->willReturn(true);
+        if (method_exists(OriginalReflectionClass::class, 'newLazyGhost')) {
+            $configMock->expects($this->once())->method('getSetting')->willReturn(true);
+        } else {
+            $configMock->expects($this->never())->method('getSetting');
+        }
+
         $poolMock->config = $configMock;
         $reflection = new ReflectionClass($this, $poolMock);
         $this->assertFalse($reflection->getParentClass());
