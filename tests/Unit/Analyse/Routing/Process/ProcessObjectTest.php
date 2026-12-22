@@ -93,7 +93,7 @@ class ProcessObjectTest extends AbstractHelper
         $processor->canHandle($model);
         $processor->handle();
 
-        $this->assertEquals(ProcessConstInterface::TYPE_CLASS, $model->getType());
+        $this->assertEquals([ProcessConstInterface::TYPE_CLASS], $model->getTypes());
         $this->assertEquals('\\' . SimpleFixture::class, $model->getNormal());
         $this->assertNotEmpty($model->getDomid());
         $parameters = $model->getParameters();
@@ -129,7 +129,7 @@ class ProcessObjectTest extends AbstractHelper
         );
         $processor->canHandle($model);
         $processor->handle();
-        $this->assertEquals('Lazy ' . ProcessConstInterface::TYPE_CLASS, $model->getType());
+        $this->assertEquals(['lazy', ProcessConstInterface::TYPE_CLASS], $model->getTypes());
     }
 
     /**

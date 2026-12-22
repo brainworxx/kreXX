@@ -138,7 +138,7 @@ class MetaTest extends AbstractHelper
         $this->assertEquals($expectedDomId, $model->getDomid());
         $this->assertEquals($metaName, $model->getName());
         $this->assertEquals($metaName, $model->getNormal());
-        $this->assertEquals(Krexx::$pool->messages->getHelp('classInternals'), $model->getType());
+        $this->assertEquals(['classInternals'], $model->getTypes());
     }
 
     /**
@@ -236,7 +236,7 @@ class MetaTest extends AbstractHelper
         $model = $renderNothing->model['renderExpandableChild'][0];
         $this->assertEquals($expectedDomId, $model->getDomid());
         $this->assertEquals('Meta class data', $model->getName());
-        $this->assertEquals(Krexx::$pool->messages->getHelp('classInternals'), $model->getType());
+        $this->assertEquals(['classInternals'], $model->getTypes());
 
         // Retrieve the parameters and test them.
         $data = $model->getParameters()[$meta::PARAM_DATA];
